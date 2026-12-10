@@ -1,36 +1,79 @@
 
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { sum, formatText } from './training';
 import { Color } from '../enums/Color';
 import { Collection } from '../collection';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [FormsModule, DatePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
+
 export class AppComponent {
+  public currentDate = new Date();
   // 16-я домашка
-  result = sum(5, 10);
-  message = formatText('hello', 'uppercase');
+  public result = sum(5, 10);
+  public message = formatText('hello', 'uppercase');
 
-  // 17-я домашка
-  title = 'РумТибет';
+  // 17-я и 18-я домашки
+  public title = 'РумТибет';
+  public location = '';
+  public date = '';
+  public participants = '';
+  public counter = 0;
+  public showDate = true;
+  public liveText = '';
+  public isLoading = true;
 
-  namesCollection = new Collection<string>([
+  public benefits = [
+    {
+      icon: '👥',
+      title: 'Опытный гид',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
+    },
+    {
+      icon: '🛡️',
+      title: 'Безопасный поход',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
+    },
+    {
+      icon: '🏷️',
+      title: 'Лояльные цены',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
+    }
+  ];
+
+  public namesCollection = new Collection<string>([
     'Аиша',
     'Амина',
     'Фатима'
   ]);
 
-  numbersCollection = new Collection<number>([
+  public numbersCollection = new Collection<number>([
     10,
     20,
     30
   ]);
 
-  testCollections(): void {
+  // Конструктор
+constructor() {
+  this.saveLastVisitDate();
+  this.saveVisitCount();
+
+  setInterval(() => {
+    this.currentDate = new Date();
+  }, 1000);
+
+  setTimeout(() => {
+    this.isLoading = false;
+  }, 2000);
+}
+  // Методы
+  public testCollections(): void {
     console.log(this.namesCollection.getAll());
     console.log(this.namesCollection.getItem(0));
 
@@ -47,22 +90,17 @@ export class AppComponent {
     this.numbersCollection.clear();
   }
 
-  constructor() {
-    this.saveLastVisitDate();
-    this.saveVisitCount();
-  }
-
-  isPrimaryColor(color: Color): boolean {
+  public isPrimaryColor(color: Color): boolean {
     return color === Color.Red ||
       color === Color.Green ||
       color === Color.Blue;
   }
 
-  saveLastVisitDate(): void {
+  private saveLastVisitDate(): void {
     localStorage.setItem('lastVisitDate', new Date().toISOString());
   }
 
-  saveVisitCount(): void {
+  private saveVisitCount(): void {
     const count = Number(localStorage.getItem('visitCount')) || 0;
     localStorage.setItem('visitCount', String(count + 1));
   }
