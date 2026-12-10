@@ -1,37 +1,128 @@
-<header class="header">
-  <div class="container">
-    <div class="logo">
-      {{ title }}
-    </div>
-    <nav class="menu">
-      <a href="#">Главная</a>
-      <a href="#">Про гида</a>
-      <a href="#">Программа тура</a>
-      <a href="#">Стоимость</a>
-      <a href="#">Блог</a>
-      <a href="#">Контакты</a>
-    </nav>
-    <button class="consultation">Консультация</button>
+@if (isLoading) {
+  <div class="loading-screen">
+    <div class="loader"></div>
   </div>
-</header>
+} @else {
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        {{ title }}
+      </div>
 
-<section class="hero">
-  <div class="container">
-    <h1>Насладись прогулкой в горах с командой единомышленников</h1>
-    <div class="search-form">
-      <select>
-        <option>Локация для тура</option>
-        <option>Алтай</option>
-        <option>Тибет</option>
-      </select>
-      <input type="date" />
-      <select>
-        <option>Участники</option>
-        <option>1 человек</option>
-        <option>2 человека</option>
-        <option>3 человека</option>
-      </select>
-      <button>Найти программу</button>
+      <nav class="menu">
+        <a href="#">Главная</a>
+        <a href="#">Про гида</a>
+        <a href="#">Программа тура</a>
+        <a href="#">Стоимость</a>
+        <a href="#">Блог</a>
+        <a href="#">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        @if (!showDate) {
+          <div class="counter">
+            <button (click)="counter = counter - 1" [disabled]="counter === 0">−</button>
+            <span>{{ counter }}</span>
+            <button (click)="counter = counter + 1">+</button>
+          </div>
+        }
+        @if (showDate) {
+          <div class="current-date">
+            {{ currentDate | date: 'dd.MM.yyyy HH:mm:ss' }}
+          </div>
+        }
+        <button class="consultation">Консультация</button>
+        <div class="toggle-box">
+          <button (click)="showDate = !showDate">
+            {{ showDate ? 'Показать кликер' : 'Показать дату' }}
+          </button>
+        </div>
+      </div>
     </div>
+  </header>
+
+  <div class="live-input">
+    <input type="text" [(ngModel)]="liveText" placeholder="Напиши что-нибудь..." />
+    <span>{{ liveText }}</span>
   </div>
-</section>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Насладись прогулкой в горах с командой единомышленников</h1>
+      <div class="search-form">
+        <select [(ngModel)]="location">
+          <option value="">Локация для тура</option>
+          <option value="Алтай">Алтай</option>
+          <option value="Тибет">Тибет</option>
+        </select>
+
+        <input type="date" [(ngModel)]="date" />
+
+        <select [(ngModel)]="participants">
+          <option value="">Участники</option>
+          <option value="1">1 человек</option>
+          <option value="2">2 человека</option>
+          <option value="3">3 человека</option>
+        </select>
+
+        <button [disabled]="!location || !date || !participants">Найти программу</button>
+      </div>
+    </div>
+  </section>
+  <!-- Блок 1: О нашем походе -->
+  <section class="about">
+    <div class="container about-container">
+      <div class="about-images">
+        <img src="/mountain.jpg" class="mountain-img" alt="Горы" />
+        <img src="/cabin.jpg" class="cabin-img" alt="Домик в горах" />
+      </div>
+
+      <div class="about-content">
+        <span class="subtitle">О нашем походе</span>
+        <h2>Исследуйте все горные массивы мира вместе с нами</h2>
+        <p>
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+          Вирджиния, взял одно из самых странных слов в Lorem Ipsum.
+        </p>
+        <button class="main-button">Программа тура</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 2: Лучшие программы -->
+  <section class="programs">
+    <div class="container programs-container">
+      <div class="programs-content">
+        <span class="subtitle">Наше предложение</span>
+        <h2>Лучшие программы для тебя</h2>
+
+        <p class="programs-description">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+        </p>
+
+        <div class="benefits">
+          @for (item of benefits; track item.title) {
+            <div class="benefit-card">
+              <div class="benefit-icon">{{ item.icon }}</div>
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button class="main-button">Стоимость программ</button>
+      </div>
+
+      <div class="program-images">
+        <img src="/lake.jpg" alt="Горное озеро" />
+        <img src="/hiker.jpg" alt="Путешественник в горах" />
+        <img src="/snowmobile.jpg" alt="Снегоход в горах" />
+        <img src="/valley.jpg" alt="Горная долина" />
+      </div>
+    </div>
+  </section>
+}
