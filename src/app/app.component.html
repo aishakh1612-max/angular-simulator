@@ -125,4 +125,149 @@
       </div>
     </div>
   </section>
+  <div class="message-buttons">
+    <button (click)="showMessage(MessageType.Success)">Success</button>
+    <button (click)="showMessage(MessageType.Info)">Info</button>
+    <button (click)="showMessage(MessageType.Warn)">Warn</button>
+    <button (click)="showMessage(MessageType.Error)">Error</button>
+  </div>
+
+  <ng-template #messageTemplate let-message>
+    <div class="message" [class]="message.type">
+      <span>{{ message.text }}</span>
+      <button (click)="closeMessage(message.id)">×</button>
+    </div>
+  </ng-template>
+
+  <div class="messages-container">
+    @for (message of messages; track message.id) {
+      <ng-container
+        [ngTemplateOutlet]="messageTemplate"
+        [ngTemplateOutletContext]="{ $implicit: message }"
+      >
+      </ng-container>
+    }
+  </div>
+
+  <!-- Популярные направления -->
+  <section class="destinations">
+    <div class="container destinations-container">
+      <span class="subtitle">по версии отдыхающих</span>
+      <h2>Популярные направления</h2>
+
+      <div class="destination-cards">
+        <div class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+            alt="Озеро возле гор"
+          />
+          <div class="destination-info">
+            <h3>Озеро возле гор</h3>
+            <p>Романтическое приключение</p>
+            <span>480 $</span>
+          </div>
+        </div>
+
+        <div class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+            alt="Ночь в горах"
+          />
+          <div class="destination-info">
+            <h3>Ночь в горах</h3>
+            <p>В компании друзей</p>
+            <span>500 $</span>
+          </div>
+        </div>
+
+        <div class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba"
+            alt="Йога в горах"
+          />
+          <div class="destination-info">
+            <h3>Йога в горах</h3>
+            <p>Для тех, кто заботится о себе</p>
+            <span>230 $</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="main-button">Рейтинг направлений</button>
+    </div>
+  </section>
+  <!-- Блог о путешествиях -->
+  <section class="travel-blog">
+    <div class="container blog-container">
+      <span class="subtitle">делимся впечатлениями</span>
+      <h2>Блог о путешествиях</h2>
+
+      <div class="blog-cards">
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963" alt="Италия" />
+          <div class="blog-content">
+            <h3>Красивая Италия, какая она в реальности?</h3>
+            <p>
+              Для современного мира базовый вектор развития предполагает независимые способы
+              реализации соответствующих условий активизации.
+            </p>
+            <div class="blog-footer">
+              <span>01/04/2026</span>
+              <a href="#">читать статью</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05" alt="Самолёт" />
+          <div class="blog-content">
+            <h3>Долой сомнения! Весь мир открыт для вас!</h3>
+            <p>
+              Для современного мира базовый вектор развития предполагает независимые способы
+              реализации соответствующих условий.
+            </p>
+            <div class="blog-footer">
+              <span>01/04/2026</span>
+              <a href="#">читать статью</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <img
+            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800"
+            alt="Путешествие"
+          />
+          <div class="blog-content">
+            <h3>Как подготовиться к путешествию в одиночку?</h3>
+            <p>
+              Для современного мира базовый вектор развития предполагает независимые способы
+              реализации соответствующих условий активизации.
+            </p>
+            <div class="blog-footer">
+              <span>01/04/2026</span>
+              <a href="#">читать статью</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523" alt="Индия" />
+          <div class="blog-content">
+            <h3>Индия... летим?</h3>
+            <p>
+              Для современного мира базовый вектор развития предполагает независимые способы
+              реализации соответствующих условий.
+            </p>
+            <div class="blog-footer">
+              <span>01/04/2026</span>
+              <a href="#">читать статью</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="main-button">Другие материалы</button>
+    </div>
+  </section>
 }
