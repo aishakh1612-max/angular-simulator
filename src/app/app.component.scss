@@ -1,6 +1,7 @@
 .header {
   background-color: #344653;
-  padding: 20px 0;
+  padding: 30px 0;
+  min-height: 150px;
 }
 
 .container {
@@ -35,6 +36,8 @@
   padding: 12px 20px;
   border-radius: 4px;
   cursor: pointer;
+  min-width: 180px;
+  padding: 12px 20px;
 }
 
 .hero {
@@ -106,4 +109,254 @@
 }
 .hero .container {
   display: block;
+}
+
+
+/* Общие настройки новых блоков */
+.about,
+.programs {
+  padding: 100px 0;
+}
+
+.about-container,
+.programs-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.subtitle {
+  display: block;
+  color: #c49a6c;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.about-content,
+.programs-content {
+  flex: 1;
+}
+
+.about-content h2,
+.programs-content h2 {
+  font-size: 32px;
+  color: #181818;
+  margin-bottom: 25px;
+}
+
+.about-content p,
+.programs-description {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Первый блок */
+.about-images {
+  flex: 1;
+  position: relative;
+  min-height: 450px;
+}
+
+.about-images img {
+  width: 300px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 8px;
+  position: absolute;
+  transition: transform 0.4s, border 0.4s;
+}
+
+.mountain-img {
+  top: 0;
+  left: 0;
+}
+
+.cabin-img {
+  bottom: 0;
+  right: 0;
+}
+
+.play-button {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  background: white;
+  color: #c49a6c;
+  border-radius: 50%;
+  padding: 20px;
+}
+
+/* Кнопки */
+.main-button {
+  background: #1a3e3e;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background: #c49a6c;
+  transform: scale(1.05);
+}
+
+/* Второй блок */
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.benefit-card:hover {
+  background: #e9f1ee;
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.benefit-icon {
+  font-size: 30px;
+}
+
+.benefit-card h3 {
+  margin: 0 0 8px;
+  color: #1a3e3e;
+}
+
+.benefit-card p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Фотографии второго блока */
+.program-images {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.program-images img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: 0.4s;
+}
+
+.program-images img:hover {
+  transform: scale(1.05);
+  border: 3px solid #c49a6c;
+}
+.search-form button:disabled {
+  background: #999;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.search-form button:enabled {
+  cursor: pointer;
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  transform: translateX(15px);
+}
+
+.current-date {
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.counter button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 5px;
+  background-color: #1a3e50;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.counter button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.counter span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.toggle-box {
+  width: 210px;
+  min-height: 40px;
+  border: 1px solid white;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-box button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 180px;
+  padding: 10px 15px;
+}
+
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #344653;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ffffff;
+  border-top: 5px solid #d4a373;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
