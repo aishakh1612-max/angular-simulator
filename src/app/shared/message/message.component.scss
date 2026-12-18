@@ -1,0 +1,45 @@
+.messages {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  min-width: 250px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+
+.Success {
+  background-color: #28a745;
+}
+
+.Info {
+  background-color: #17a2b8;
+}
+
+.Warn {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.Error {
+  background-color: #dc3545;
+}
