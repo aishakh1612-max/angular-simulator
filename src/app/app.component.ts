@@ -4,11 +4,15 @@ import { FormsModule } from '@angular/forms';
 import { sum, formatText } from './training';
 import { Color } from '../enums/Color';
 import { Collection } from '../collection';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { MessageService } from './services/message.service';
+import { MessageType } from '../enums/MessageType';
+import { Message } from './message';
+import { LocalStorageService } from './services/local-storage.service';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, NgTemplateOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -60,10 +64,11 @@ export class AppComponent {
   ]);
 
   // Конструктор
-constructor() {
-  this.saveLastVisitDate();
-  this.saveVisitCount();
-
+constructor(
+  private messageService: MessageService,
+  private storageService: LocalStorageService
+) {
+ 
   setInterval(() => {
     this.currentDate = new Date();
   }, 1000);
@@ -72,6 +77,8 @@ constructor() {
     this.isLoading = false;
   }, 2000);
 }
+  // Методы
+  
   // Методы
   public testCollections(): void {
     console.log(this.namesCollection.getAll());
@@ -97,11 +104,36 @@ constructor() {
   }
 
   private saveLastVisitDate(): void {
-    localStorage.setItem('lastVisitDate', new Date().toISOString());
+    this.storageService.setItem(
+      'lastVisitDate',
+      new Date().toISOString()
+    );
   }
 
   private saveVisitCount(): void {
-    const count = Number(localStorage.getItem('visitCount')) || 0;
-    localStorage.setItem('visitCount', String(count + 1));
+    const count = this.storageService.getItem<number>('visitCount') ?? 0;
+    this.storageService.setItem('visitCount', count + 1);
   }
+
+  public get messages(): Message[] {
+    return this.messageService.messages;
+  }
+
+  public showMessage(type: MessageType): void {
+    const texts = {
+      [MessageType.Success]: 'Направления получены',
+      [MessageType.Info]: 'Информация получена',
+      [MessageType.Warn]: 'Внимание!',
+      [MessageType.Error]: 'Материалы недоступны'
+    };
+
+    this.messageService.addMessage(texts[type], type);
+  }
+
+  public closeMessage(id: number): void {
+    this.messageService.closeMessage(id);
+  }
+
+  public readonly MessageType = MessageType;
+
 }

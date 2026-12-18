@@ -360,3 +360,186 @@
     transform: rotate(360deg);
   }
 }
+
+.message-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 30px;
+}
+
+.message-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.messages-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  min-width: 250px;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.message button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.Success {
+  background: #28a745;
+}
+
+.Info {
+  background: #17a2b8;
+}
+
+.Warn {
+  background: #ffc107;
+  color: black;
+}
+
+.Error {
+  background: #dc3545;
+}
+
+/* Популярные направления */
+.destinations,
+.travel-blog {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.destinations-container,
+.blog-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.destinations h2,
+.travel-blog h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #181818;
+}
+
+.destination-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.destination-card {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.destination-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destination-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 25px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.destination-info h3 {
+  font-size: 22px;
+}
+
+.destination-info span {
+  display: inline-block;
+  background: #ffffff;
+  color: #1a3e3e;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+/* Блог */
+.blog-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.blog-card {
+  display: flex;
+  background: #f3f5f4;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  min-height: 280px;
+}
+
+.blog-card img {
+  width: 40%;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-content h3 {
+  color: #1a3e3e;
+  font-size: 20px;
+}
+
+.blog-content p {
+  color: #666;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.blog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.blog-footer span {
+  color: #c49a6c;
+  font-size: 13px;
+}
+
+.blog-footer a {
+  color: #1a3e3e;
+  font-weight: bold;
+  text-decoration: none;
+}
