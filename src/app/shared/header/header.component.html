@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="container">
+    <div class="logo">РумТибет</div>
+
+    <nav class="menu">
+      @for (item of navigation; track item.title) {
+        <a
+          [routerLink]="item.link"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ item.title }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>

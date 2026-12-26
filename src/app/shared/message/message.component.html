@@ -1,0 +1,8 @@
+<div class="messages">
+  @for (message of messages; track message.id) {
+    <div class="message" [ngClass]="message.type">
+      <span>{{ message.text }}</span>
+      <button (click)="closeMessage(message.id)">×</button>
+    </div>
+  }
+</div>

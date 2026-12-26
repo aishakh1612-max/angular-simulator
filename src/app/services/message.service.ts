@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { Message } from '../message';
 import { MessageType } from '../../enums/MessageType';
@@ -14,7 +13,23 @@ export class MessageService {
     return this.messagesList;
   }
 
-  public addMessage(text: string, type: MessageType): void {
+  public showWarn(text: string): void {
+    this.addMessage(text, MessageType.Warn);
+  }
+
+  public showError(text: string): void {
+    this.addMessage(text, MessageType.Error);
+  }
+
+  public showSuccess(text: string): void {
+    this.addMessage(text, MessageType.Success);
+  }
+
+  public showInfo(text: string): void {
+    this.addMessage(text, MessageType.Info);
+  }
+
+  private addMessage(text: string, type: MessageType): void {
     const message: Message = {
       id: this.nextId++,
       text,
