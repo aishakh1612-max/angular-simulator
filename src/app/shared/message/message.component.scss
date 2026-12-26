@@ -1,45 +1,36 @@
 .messages {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
+  margin: 20px 0;
+  padding-left: 20px;
 }
 
 .message {
   min-width: 250px;
-  padding: 15px 20px;
+  padding: 10px 16px;
   border-radius: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: white;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  background-color: rgb(205, 101, 98);
+  font-size: 14px;
 
   button {
     background: none;
     border: none;
-    color: white;
-    font-size: 22px;
+    color: #ffffff;
+    font-size: 18px;
     cursor: pointer;
   }
 }
 
-.Success {
-  background-color: #28a745;
-}
-
-.Info {
-  background-color: #17a2b8;
-}
-
-.Warn {
-  background-color: #ffc107;
-  color: #333;
-}
-
+.Success,
+.Info,
+.Warn,
 .Error {
-  background-color: #dc3545;
+  background-color: rgb(205, 101, 98);
+  color: #ffffff
 }
