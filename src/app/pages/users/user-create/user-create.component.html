@@ -1,0 +1,87 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <h2>Добавить пользователя</h2>
+
+  <label for="user-name">Имя</label>
+  <input id="user-name" type="text" formControlName="name" />
+  @if (userForm.get('name')?.touched && userForm.get('name')?.invalid) {
+    <small>Введите имя от 2 до 100 символов.</small>
+  }
+
+  <label for="user-username">Логин</label>
+  <input id="user-username" type="text" formControlName="username" />
+  @if (userForm.get('username')?.touched && userForm.get('username')?.invalid) {
+    <small>Введите логин от 3 до 30 символов.</small>
+  }
+
+  <label for="user-email">Email</label>
+  <input id="user-email" type="email" formControlName="email" />
+  @if (userForm.get('email')?.touched && userForm.get('email')?.invalid) {
+    <small>Введите корректный email.</small>
+  }
+
+  <label for="user-phone">Телефон</label>
+  <input id="user-phone" type="text" formControlName="phone" />
+  @if (userForm.get('phone')?.touched && userForm.get('phone')?.invalid) {
+    <small>Введите телефон от 10 до 25 символов.</small>
+  }
+
+  <label for="user-website">Веб-сайт</label>
+  <input id="user-website" type="text" formControlName="website" />
+
+  <h3>Адрес</h3>
+
+  <div formGroupName="address">
+    <label for="user-city">Город</label>
+    <input id="user-city" type="text" formControlName="city" />
+    @if (userForm.get('address.city')?.touched && userForm.get('address.city')?.invalid) {
+      <small>Введите город.</small>
+    }
+
+    <label for="user-street">Улица</label>
+    <input id="user-street" type="text" formControlName="street" />
+    @if (userForm.get('address.street')?.touched && userForm.get('address.street')?.invalid) {
+      <small>Введите улицу.</small>
+    }
+
+    <label for="user-suite">Офис</label>
+    <input id="user-suite" type="text" formControlName="suite" />
+
+    <label for="user-zipcode">Индекс</label>
+    <input id="user-zipcode" type="text" formControlName="zipcode" />
+    @if (userForm.get('address.zipcode')?.touched && userForm.get('address.zipcode')?.invalid) {
+      <small>Индекс должен содержать от 5 до 10 символов.</small>
+    }
+
+    <div formGroupName="geo">
+      <label for="user-lat">Широта</label>
+      <input id="user-lat" type="text" formControlName="lat" />
+      @if (userForm.get('address.geo.lat')?.touched && userForm.get('address.geo.lat')?.invalid) {
+        <small>Введите широту.</small>
+      }
+
+      <label for="user-lng">Долгота</label>
+      <input id="user-lng" type="text" formControlName="lng" />
+      @if (userForm.get('address.geo.lng')?.touched && userForm.get('address.geo.lng')?.invalid) {
+        <small>Введите долготу.</small>
+      }
+    </div>
+  </div>
+
+  <h3>Компания</h3>
+
+  <div formGroupName="company">
+    <label for="user-company-name">Название компании</label>
+    <input id="user-company-name" type="text" formControlName="name" />
+    @if (userForm.get('company.name')?.touched && userForm.get('company.name')?.invalid) {
+      <small>Введите название компании.</small>
+    }
+
+    <label for="user-catch-phrase">Миссия</label>
+    <input id="user-catch-phrase" type="text" formControlName="catchPhrase" />
+
+    <label for="user-company-bs">Специализация</label>
+    <input id="user-company-bs" type="text" formControlName="bs" />
+  </div>
+
+  <button type="submit">Добавить пользователя</button>
+</form>
